@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undian Akun Free Fire Gratis | JB - Evelyne Store</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* (Konten CSS di sini tidak diubah) */
+        :root {
+            --primary-color: #A01537;
+            --secondary-color: #FFC000;
+            --background-dark: #1A0A0E;
+            --background-card: #2c161d;
+            --whatsapp-color: #25d366;
+            --text-light: #f0f0f0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--background-dark) 0%, #3A050D 100%); 
+            color: var(--text-light); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .card-container {
+            background-color: var(--background-card); 
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+            max-width: 400px; 
+            width: 100%;
+            text-align: center;
+            border: 3px solid var(--secondary-color);
+            box-sizing: border-box; 
+        }
+
+        .header h1 {
+            color: var(--secondary-color); 
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #ccc; 
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            margin-top: 10px;
+            padding: 10px 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .hidden {
+            display: none !important;
+            opacity: 0;
+        }
+
+        .active {
+            display: block;
+            opacity: 1;
+        }
+
+        .instruction {
+            font-size: 14px;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color); 
+            color: white;
+            margin-top: 30px;
+        }
+
+        .btn-primary:hover {
+            background-color: #83122c;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-color);
+            color: white;
+            margin-top: 25px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1eac54;
+            transform: translateY(-2px);
+        }
+
+        .coupon-display {
+            background-color: var(--background-dark);
+            border: 2px dashed var(--secondary-color); 
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            user-select: all;
+        }
+        
+        .coupon-display p {
+            color: #bbb; 
+            margin: 0;
+        }
+
+        .code-text {
+            font-family: 'Poppins', monospace;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--secondary-color); 
+            display: block;
+            word-break: break-all;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .success-message {
+            color: var(--secondary-color); 
+            font-weight: 600;
+        }
+
+        .redeemed-message {
+            color: var(--secondary-color); 
+            font-weight: 600;
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <header id="main-header" class="header">
+            <h1>🏆 Undian Akun Free Fire Gratis!</h1>
+            <p>Dapatkan Kupon Undian Gratis sekarang! Kode Pemenang akan diumumkan saat grup 𝗝𝗕 - 𝗘𝘃𝗲𝗹𝘆𝗻𝗲 𝗦𝘁𝗼𝗿𝗲 mencapai 𝟱𝟬𝟬 𝗠𝗲𝗺𝗯𝗲𝗿!</p>
+        </header>
+        
+        <div id="form-section" class="section hidden">
+            <button class="btn-primary" onclick="generateCoupon()">
+                Ambil Kupon Undian Akun FF Saya
+            </button>
+        </div>
+
+        <div id="coupon-section" class="section hidden">
+            <h2 class="success-message">🎉 Kupon Berhasil Di-Redeem!</h2>
+            
+            <div class="coupon-display">
+                <p>Kode Kupon Unik Anda:</p>
+                <span id="coupon-code" class="code-text"></span>
+            </div>
+            
+            <p class="instruction">Langkah Penting: Kirimkan kode di atas ke Admin via WhatsApp untuk mencatatkan entri Anda dalam Undian!</p>
+            
+            <button id="send-wa-btn" class="btn-whatsapp">
+                Kirim Kode Kupon Sekarang (WA Admin)
+            </button>
+            
+            <p class="disclaimer">Kupon ini hanya bisa di-redem 1x per perangkat.</p>
+        </div>
+        
+        <div id="redeemed-section" class="section hidden">
+            <h2 class="redeemed-message">🔑 Kode Kupon Undian Anda Tersimpan!</h2> 
+            
+            <div class="coupon-display">
+                <p>Kode Kupon Unik Anda:</p>
+                <span id="redeemed-coupon-code" class="code-text"></span>
+            </div>
+            <p class="instruction">Kupon sudah terdaftar di perangkat ini. Klik tombol di bawah jika Anda belum mengirimkannya ke Admin untuk dicatat:</p>
+            <button id="resend-wa-btn" class="btn-whatsapp">
+                Kirim Ulang Kupon ke Admin
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const ADMIN_WHATSAPP_NUMBER = '6283823288973'; 
+        const COUPON_STORAGE_KEY = 'undian_kupon_v2'; 
+
+        function generateRandomCoupon() {
+            const characters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; 
+            let result = '';
+            
+            for (let i = 0; i < 12; i++) {
+                result += characters.charAt(Math.floor(Math.random() * characters.length));
+                if ((i + 1) % 4 === 0 && i < 11) {
+                    result += '-'; 
+                }
+            }
+            return result;
+        }
+
+        function createWhatsAppLink(couponCode) {
+            // PERUBAHAN #6: Pesan WhatsApp lebih terarah
+            const message = encodeURIComponent(
+                `Halo Admin *JB - Evelyne Store*, saya mendapatkan Kupon Undian Akun Free Fire Gratis. Mohon catat kode kupon unik saya: *${couponCode}*`
+            );
+            return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${message}`;
+        }
+
+        // (Fungsi JavaScript lainnya tidak diubah)
+        function hideMainHeader() {
+            const header = document.getElementById('main-header');
+            if (header) {
+                header.style.display = 'none';
+            }
+        }
+
+        function generateCoupon() {
+            if (localStorage.getItem(COUPON_STORAGE_KEY)) {
+                displayCouponExisting(localStorage.getItem(COUPON_STORAGE_KEY));
+                return;
+            }
+
+            const newCoupon = generateRandomCoupon();
+            localStorage.setItem(COUPON_STORAGE_KEY, newCoupon);
+            
+            displayCouponReceived(newCoupon);
+        }
+
+        function displayCouponReceived(couponCode) {
+            hideMainHeader(); 
+            
+            document.getElementById('form-section').classList.add('hidden');
+            document.getElementById('redeemed-section').classList.add('hidden');
+            
+            const couponSection = document.getElementById('coupon-section');
+            couponSection.classList.remove('hidden');
+            couponSection.classList.add('active');
+            
+            document.getElementById('coupon-code').textContent = couponCode;
+
+            const whatsappLink = createWhatsAppLink(couponCode);
+            document.getElementById('send-wa-btn').onclick = () => {
+                window.open(whatsappLink, '_blank');
+            };
+        }
+
+        function displayCouponExisting(couponCode) {
+            hideMainHeader(); 
+            
+            document.getElementById('form-section').classList.add('hidden');
+            document.getElementById('coupon-section').classList.add('hidden');
+            
+            const redeemedSection = document.getElementById('redeemed-section');
+            redeemedSection.classList.remove('hidden');
+            redeemedSection.classList.add('active');
+            
+            document.getElementById('redeemed-coupon-code').textContent = couponCode;
+            
+            const whatsappLink = createWhatsAppLink(couponCode);
+            document.getElementById('resend-wa-btn').onclick = () => {
+                window.open(whatsappLink, '_blank');
+            };
+        }
+
+        function checkExistingCoupon() {
+            const storedCoupon = localStorage.getItem(COUPON_STORAGE_KEY);
+            
+            if (storedCoupon) {
+                hideMainHeader(); 
+                displayCouponExisting(storedCoupon);
+            } else {
+                document.getElementById('form-section').classList.remove('hidden');
+                document.getElementById('form-section').classList.add('active');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', checkExistingCoupon);
+    </script>
+</body>
+</html>
